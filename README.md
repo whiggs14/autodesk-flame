@@ -135,6 +135,10 @@ No ComfyUI, no shared folders, no cloud.
 > The versions skip one number: the 18 Nov kits were built but never released - each Read Me lists both. `bash hp-update.sh` updates
 > everything.
 
+## Colour Space Favourites (Python hook)
+
+Tag MediaHub imports, clips on the Desktop / in the Media Panel, timeline segments and Batch nodes with your most-used colour spaces from a right-click menu, with an editor under Python > Higgins Post > Colour Space Favourites... to change them. Not an OFX kit: copy [`python/colour_space_favourites`](python/colour_space_favourites) into `/opt/Autodesk/shared/python/` - see its README.
+
 ## Install or update everything in one go
 
 **macOS:** download [`Higgins Post Updater.command`](../../raw/main/Higgins%20Post%20Updater.command), double-click it (right-click > Open the first time). It asks GitHub for the latest release of every plugin, shows what you have against what is published, and installs or updates what you pick - each plugin's own installer runs, so the shared engine and models are handled the same way as a manual install.
