@@ -118,6 +118,11 @@ No ComfyUI, no shared folders, no cloud.
 > grainy and aliased), Interlace split from Flicker, Bloom Threshold, Edge Softness that feathers only the matte, Backlight
 > Falloff on every type, "Same as the plate" content colour, Screen Type that keeps your edits. `bash hp-update.sh --only screencomp`.
 
+> **1 Dec, later - Camera Track Native 0.4.1:** **Card From Found** holds better: when 12 or more solved points sit on one flat
+> surface inside what Find found, the card takes that surface from the points instead of from one frame's depth. On a picture on
+> a wall in a walk-in shot the old card sat 7 deg / 5 cm off the wall and a 3D Projection on it crept by up to ~48 px (1920 wide)
+> by the end; now 1.6 deg / 0.7 cm. Only the Camera Analysis window changes. `bash hp-update.sh --only cameratrack`.
+
 > **1 Dec - every kit updated; new node Body Tracking Native 0.1; Face UV 0.4 (winter breath); Camera Track 0.4; Pixel Spread 0.6;
 > hooks 1.13:** every node went through two independent audits of the whole suite (NaN-safe inputs, frames held safely while read,
 > correct frames-needed answers for background renders, a GPU memory cap per node, only the two OFX entry points exported) and no
@@ -713,6 +718,8 @@ Physical Camera), world position, normals, the 3D Scene viewer with a dense clou
 cards straight into an Action in the Batch, **GMask Tracer** from points (axis / shape / both), a **corner pin** from a
 card. Engine jobs can be queued from EXR sequences on disk (`tools/aifx_queue.py`).
 
+**0.4.1:** **Card From Found** takes the plane of the solved points on what was found when there are 12 or more on one flat surface (they hold through the shot; one frame's depth could sit a few degrees / centimetres off, so a projection on the card crept). Fewer points: the depth fit as before.
+
 **0.4:** **GMask Tracer** card, mask clean-up brush, Stabilized view + Projection + Stabilized output, per-projection paint overscan / offset / opacity keys, zoom detection in Auto solves, Lock to Plate and Stabilize fixes, Track Object, USD export, a three-page node.
 
 **0.3.7:** engine sync (the Extend Native task, the Fill from Shot module, a cold LTX reload when the Mac GPU "gather" flake in the prompt encoder survives the first retry, a clear message for a Detail Pass without Upscale Native) and hooks 1.10 - nothing else changes in this node.
@@ -741,8 +748,8 @@ card. Engine jobs can be queued from EXR sequences on disk (`tools/aifx_queue.py
 
 | Build | File | Requirements |
 |---|---|---|
-| macOS | `CameraTrackNative-Tester-0.4.zip` | Apple Silicon Mac, 32 GB minimum, Flame 2026/2027 |
-| Linux | `CameraTrackNative-Linux-0.4.zip` | Rocky Linux 8.10 / 9.x, NVIDIA driver 560+, 16 GB+ VRAM, Flame 2027 (projection outputs on the CPU) |
+| macOS | `CameraTrackNative-Tester-0.4.1.zip` | Apple Silicon Mac, 32 GB minimum, Flame 2026/2027 |
+| Linux | `CameraTrackNative-Linux-0.4.1.zip` | Rocky Linux 8.10 / 9.x, NVIDIA driver 560+, 16 GB+ VRAM, Flame 2027 (projection outputs on the CPU) |
 
 The installer shares the engine folder of any other Higgins Post engine node already installed, adds SciPy and
 Depth Anything 3 (Large, 1.6 GB, Apache-2.0 — no Hugging Face account needed) and the Flame hooks. Isolate (SAM3) uses
