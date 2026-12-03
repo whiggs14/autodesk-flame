@@ -118,6 +118,14 @@ No ComfyUI, no shared folders, no cloud.
 > grainy and aliased), Interlace split from Flicker, Bloom Threshold, Edge Softness that feathers only the matte, Backlight
 > Falloff on every type, "Same as the plate" content colour, Screen Type that keeps your edits. `bash hp-update.sh --only screencomp`.
 
+> **3 Dec - Camera Track Native 0.4.3 (installer only):** on a workstation where Flame's own Python has no numpy (Flame ships it
+> without) **Open Camera Analysis** did nothing: the window runs on that Python, stopped at once, and said why only in the node's
+> Status line. The installers now add numpy and OpenCV to Flame's Python - into your user folder, nothing under `/opt/Autodesk`
+> changes. Already on 0.4.2 and the window does not open? One line in a terminal, no reinstall, no Flame restart (the folder with
+> the highest version under `/opt/Autodesk/python`):
+> `/opt/Autodesk/python/<version>/bin/python3 -m pip install --user numpy==2.2.6 opencv-python-headless==4.12.0.88`
+> The plugin, the window, the engine and the hooks are those of 0.4.2. `bash hp-update.sh --only cameratrack`.
+
 > **1 Dec, later - Camera Track Native 0.4.2 (replaces 0.4.1):** **Card From Found** fixed properly. On a picture behind glass
 > most solved points are reflections, which sit behind the wall - 0.4.1 took their plane and made it worse. The card now goes on
 > the **front** surface of the solved points inside what Find found and is sized from the found outline on it; a 3D Projection
@@ -723,6 +731,8 @@ Physical Camera), world position, normals, the 3D Scene viewer with a dense clou
 cards straight into an Action in the Batch, **GMask Tracer** from points (axis / shape / both), a **corner pin** from a
 card. Engine jobs can be queued from EXR sequences on disk (`tools/aifx_queue.py`).
 
+**0.4.3:** installer only - it adds numpy and OpenCV to Flame's own Python, which the Camera Analysis window runs on (Flame ships it without them; **Open Camera Analysis** then did nothing but write a line in the node's Status). Per artist account, in the user folder. By hand: `/opt/Autodesk/python/<version>/bin/python3 -m pip install --user numpy==2.2.6 opencv-python-headless==4.12.0.88`.
+
 **0.4.2:** **Card From Found** puts the card on the front surface of the solved points inside what was found (reflections in glass and see-through parts sit behind it), sized from the found outline on that surface; a wall seen from the side gets proper card axes. Replaces 0.4.1, which took the plane with the most points and could be worse on glass. Fewer than 12 points or no clear front surface: the depth fit as in 0.4.
 
 **0.4:** **GMask Tracer** card, mask clean-up brush, Stabilized view + Projection + Stabilized output, per-projection paint overscan / offset / opacity keys, zoom detection in Auto solves, Lock to Plate and Stabilize fixes, Track Object, USD export, a three-page node.
@@ -753,8 +763,8 @@ card. Engine jobs can be queued from EXR sequences on disk (`tools/aifx_queue.py
 
 | Build | File | Requirements |
 |---|---|---|
-| macOS | `CameraTrackNative-Tester-0.4.2.zip` | Apple Silicon Mac, 32 GB minimum, Flame 2026/2027 |
-| Linux | `CameraTrackNative-Linux-0.4.2.zip` | Rocky Linux 8.10 / 9.x, NVIDIA driver 560+, 16 GB+ VRAM, Flame 2027 (projection outputs on the CPU) |
+| macOS | `CameraTrackNative-Tester-0.4.3.zip` | Apple Silicon Mac, 32 GB minimum, Flame 2026/2027 |
+| Linux | `CameraTrackNative-Linux-0.4.3.zip` | Rocky Linux 8.10 / 9.x, NVIDIA driver 560+, 16 GB+ VRAM, Flame 2027 (projection outputs on the CPU) |
 
 The installer shares the engine folder of any other Higgins Post engine node already installed, adds SciPy and
 Depth Anything 3 (Large, 1.6 GB, Apache-2.0 — no Hugging Face account needed) and the Flame hooks. Isolate (SAM3) uses
