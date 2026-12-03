@@ -118,6 +118,14 @@ No ComfyUI, no shared folders, no cloud.
 > grainy and aliased), Interlace split from Flicker, Bloom Threshold, Edge Softness that feathers only the matte, Backlight
 > Falloff on every type, "Same as the plate" content colour, Screen Type that keeps your edits. `bash hp-update.sh --only screencomp`.
 
+> **3 Dec, later - Camera Track Native 0.4.4:** **Add Card** puts the card in the plane through your selected points, at any
+> parallax. Before, rules meant for uncertain solves took over on good ones and stood floors, table tops and walls seen in
+> perspective up to face the camera - a floor card could come out 90 degrees off. Measured on real solves, paint projected on a
+> card slides less over the shot (median 8.7 px against 14.8 on a 4K plate). A line of points has its own rule: across the view
+> the card runs along it; a line running away from the camera in a slow move gets a card facing the camera. **Fit To Depth** off
+> is the selected points alone; on, it takes the tilt from the stored depth. In the Camera Analysis window a typed **Track Points**
+> number is kept at Solve Camera. The engine and the hooks are those of 0.4.2. `bash hp-update.sh --only cameratrack`.
+
 > **3 Dec - Camera Track Native 0.4.3 (installer only):** on a workstation where Flame's own Python has no numpy (Flame ships it
 > without) **Open Camera Analysis** did nothing: the window runs on that Python, stopped at once, and said why only in the node's
 > Status line. The installers now add numpy and OpenCV to Flame's Python - into your user folder, nothing under `/opt/Autodesk`
@@ -731,6 +739,8 @@ Physical Camera), world position, normals, the 3D Scene viewer with a dense clou
 cards straight into an Action in the Batch, **GMask Tracer** from points (axis / shape / both), a **corner pin** from a
 card. Engine jobs can be queued from EXR sequences on disk (`tools/aifx_queue.py`).
 
+**0.4.4:** **Add Card** keeps the plane through the selected points at any parallax (the view-facing rules stood floors and walls in perspective up to face the camera). A line of points: across the view the card runs along it and is square to the camera across it; running away from the camera in a slow move (under 5 degrees of parallax) the card faces the camera; from 5 degrees, 12 points or fewer follow the line. Under 12 points Status says the card can lean. **Fit To Depth** off = the selected points alone; on = tilt from the stored depth, sized to the flat area (it retries from the depth under the points where it found no flat area). Add Surface is unchanged. Window: a typed **Track Points** number is kept at Solve Camera; Settings has **GMask: Add to Batch**.
+
 **0.4.3:** installer only - it adds numpy and OpenCV to Flame's own Python, which the Camera Analysis window runs on (Flame ships it without them; **Open Camera Analysis** then did nothing but write a line in the node's Status). Per artist account, in the user folder. By hand: `/opt/Autodesk/python/<version>/bin/python3 -m pip install --user numpy==2.2.6 opencv-python-headless==4.12.0.88`.
 
 **0.4.2:** **Card From Found** puts the card on the front surface of the solved points inside what was found (reflections in glass and see-through parts sit behind it), sized from the found outline on that surface; a wall seen from the side gets proper card axes. Replaces 0.4.1, which took the plane with the most points and could be worse on glass. Fewer than 12 points or no clear front surface: the depth fit as in 0.4.
@@ -763,8 +773,8 @@ card. Engine jobs can be queued from EXR sequences on disk (`tools/aifx_queue.py
 
 | Build | File | Requirements |
 |---|---|---|
-| macOS | `CameraTrackNative-Tester-0.4.3.zip` | Apple Silicon Mac, 32 GB minimum, Flame 2026/2027 |
-| Linux | `CameraTrackNative-Linux-0.4.3.zip` | Rocky Linux 8.10 / 9.x, NVIDIA driver 560+, 16 GB+ VRAM, Flame 2027 (projection outputs on the CPU) |
+| macOS | `CameraTrackNative-Tester-0.4.4.zip` | Apple Silicon Mac, 32 GB minimum, Flame 2026/2027 |
+| Linux | `CameraTrackNative-Linux-0.4.4.zip` | Rocky Linux 8.10 / 9.x, NVIDIA driver 560+, 16 GB+ VRAM, Flame 2027 (projection outputs on the CPU) |
 
 The installer shares the engine folder of any other Higgins Post engine node already installed, adds SciPy and
 Depth Anything 3 (Large, 1.6 GB, Apache-2.0 — no Hugging Face account needed) and the Flame hooks. Isolate (SAM3) uses
