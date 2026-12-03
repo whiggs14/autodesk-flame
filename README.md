@@ -118,6 +118,15 @@ No ComfyUI, no shared folders, no cloud.
 > grainy and aliased), Interlace split from Flicker, Bloom Threshold, Edge Softness that feathers only the matte, Backlight
 > Falloff on every type, "Same as the plate" content colour, Screen Type that keeps your edits. `bash hp-update.sh --only screencomp`.
 
+> **3 Dec, evening - Camera Track Native 0.4.5:** the Camera Analysis window opens but its Frame view is grey ("no stored frame
+> for this run")? The OpenCV in Flame's Python cannot read EXR: `opencv-python` 5.1.0, which an install without a version brings
+> on macOS 15 and later, is built without it, and the window reads the run's frames as EXR. The installer now gives the window
+> its own numpy + OpenCV in `~/.aifx/flame_pydeps` (about 200 MB) when what is in Flame's Python does not do - none at all, or
+> one without EXR. Nothing you installed is removed, nothing under `/opt/Autodesk` changes, and where it already works nothing
+> is downloaded. Run the installer, then close the window and open it again: no Flame restart, no new Analyze. The Frame view
+> now also says why it has no picture. The plugin, the engine and the hooks are those of 0.4.4.
+> `bash hp-update.sh --only cameratrack`.
+
 > **3 Dec, later - Camera Track Native 0.4.4:** **Add Card** puts the card in the plane through your selected points, at any
 > parallax. Before, rules meant for uncertain solves took over on good ones and stood floors, table tops and walls seen in
 > perspective up to face the camera - a floor card could come out 90 degrees off. Measured on real solves, paint projected on a
@@ -739,6 +748,8 @@ Physical Camera), world position, normals, the 3D Scene viewer with a dense clou
 cards straight into an Action in the Batch, **GMask Tracer** from points (axis / shape / both), a **corner pin** from a
 card. Engine jobs can be queued from EXR sequences on disk (`tools/aifx_queue.py`).
 
+**0.4.5:** the Camera Analysis window gets its own numpy + OpenCV (in `~/.aifx/flame_pydeps`, put there by the installer when Flame's Python has none or has an OpenCV that cannot read EXR, as `opencv-python` 5.1.0 is built) and looks there first: a grey Frame view with "no stored frame for this run" on a run that has its frames is fixed by running the installer and reopening the window. The Frame view says why it has no picture (no OpenCV, an OpenCV without EXR, a run without frames). Nothing the user installed is removed.
+
 **0.4.4:** **Add Card** keeps the plane through the selected points at any parallax (the view-facing rules stood floors and walls in perspective up to face the camera). A line of points: across the view the card runs along it and is square to the camera across it; running away from the camera in a slow move (under 5 degrees of parallax) the card faces the camera; from 5 degrees, 12 points or fewer follow the line. Under 12 points Status says the card can lean. **Fit To Depth** off = the selected points alone; on = tilt from the stored depth, sized to the flat area (it retries from the depth under the points where it found no flat area). Add Surface is unchanged. Window: a typed **Track Points** number is kept at Solve Camera; Settings has **GMask: Add to Batch**.
 
 **0.4.3:** installer only - it adds numpy and OpenCV to Flame's own Python, which the Camera Analysis window runs on (Flame ships it without them; **Open Camera Analysis** then did nothing but write a line in the node's Status). Per artist account, in the user folder. By hand: `/opt/Autodesk/python/<version>/bin/python3 -m pip install --user numpy==2.2.6 opencv-python-headless==4.12.0.88`.
@@ -773,8 +784,8 @@ card. Engine jobs can be queued from EXR sequences on disk (`tools/aifx_queue.py
 
 | Build | File | Requirements |
 |---|---|---|
-| macOS | `CameraTrackNative-Tester-0.4.4.zip` | Apple Silicon Mac, 32 GB minimum, Flame 2026/2027 |
-| Linux | `CameraTrackNative-Linux-0.4.4.zip` | Rocky Linux 8.10 / 9.x, NVIDIA driver 560+, 16 GB+ VRAM, Flame 2027 (projection outputs on the CPU) |
+| macOS | `CameraTrackNative-Tester-0.4.5.zip` | Apple Silicon Mac, 32 GB minimum, Flame 2026/2027 |
+| Linux | `CameraTrackNative-Linux-0.4.5.zip` | Rocky Linux 8.10 / 9.x, NVIDIA driver 560+, 16 GB+ VRAM, Flame 2027 (projection outputs on the CPU) |
 
 The installer shares the engine folder of any other Higgins Post engine node already installed, adds SciPy and
 Depth Anything 3 (Large, 1.6 GB, Apache-2.0 — no Hugging Face account needed) and the Flame hooks. Isolate (SAM3) uses
