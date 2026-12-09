@@ -120,7 +120,7 @@ No ComfyUI, no shared folders, no cloud.
 
 > **9 Dec - every kit updated; Camera Track 0.4.6 (Gaussian Splats); Screen Comp 0.1.5 (planar tracker); Regrain 0.4.4
 > (spectral grain); hooks 1.14 (Higgins Post Manager):** Camera Track trains a **Gaussian Splat** of the shot (Brush, Mac), shows it
-> in the node and sends it to Flame 2028 Actions; new Stabilize modes, Auto-Ground and solver work on low-parallax shots. Screen Comp
+> in the node; new Stabilize modes, Auto-Ground and solver work on low-parallax shots. Screen Comp
 > gets a built-in **planar tracker**. The GPU nodes render through Flame's **OpenFX Metal** path in Flame 2027.2 and later. Background
 > and Object Removal can use **Nano Banana 3** (Google, cloud, your own API key). The LTX nodes have an opt-in **fp8** mode on NVIDIA
 > (same matte, half the transformer memory). Stop Render answers at once. Denoise's Analyze Neural Pilot works in the published kits.
@@ -785,7 +785,7 @@ Physical Camera), world position, normals, the 3D Scene viewer with a dense clou
 cards straight into an Action in the Batch, **GMask Tracer** from points (axis / shape / both), a **corner pin** from a
 card. Engine jobs can be queued from EXR sequences on disk (`tools/aifx_queue.py`).
 
-**0.4.6:** **Gaussian Splats** (trained with Brush on the Mac, shown in the node, sent to Flame 2028 Actions); Stabilize Camera (full 3D) / rotation only / Card with Adaptive Auto-Zoom; Auto-Ground; solver work on low-parallax shots; Align 3D Model; Send to Action sets the result camera with linear keys.
+**0.4.6:** **Gaussian Splats** (trained with Brush on the Mac and shown in the node); Stabilize Camera (full 3D) / rotation only / Card with Adaptive Auto-Zoom; Auto-Ground; solver work on low-parallax shots; Align 3D Model; Send to Action sets the result camera with linear keys.
 
 **0.4.5:** the Camera Analysis window gets its own numpy + OpenCV (in `~/.aifx/flame_pydeps`, put there by the installer when Flame's Python has none or has an OpenCV that cannot read EXR, as `opencv-python` 5.1.0 is built) and looks there first: a grey Frame view with "no stored frame for this run" on a run that has its frames is fixed by running the installer and reopening the window. The Frame view says why it has no picture (no OpenCV, an OpenCV without EXR, a run without frames). Nothing the user installed is removed.
 
