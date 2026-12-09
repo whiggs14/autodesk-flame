@@ -118,6 +118,10 @@ No ComfyUI, no shared folders, no cloud.
 > grainy and aliased), Interlace split from Flicker, Bloom Threshold, Edge Softness that feathers only the matte, Backlight
 > Falloff on every type, "Same as the plate" content colour, Screen Type that keeps your edits. `bash hp-update.sh --only screencomp`.
 
+> **9 Dec, evening - Camera Track Native 0.4.7:** Gaussian Splat no longer stops with "No module named 'numpy'" on a
+> machine where Flame's Python has no numpy of its own: the training step now looks where the installer puts it, as the
+> Camera Analysis window does. `bash hp-update.sh --only cameratrack`.
+
 > **9 Dec - every kit updated; Camera Track 0.4.6 (Gaussian Splats); Screen Comp 0.1.5 (planar tracker); Regrain 0.4.4
 > (spectral grain); hooks 1.14 (Higgins Post Manager):** Camera Track trains a **Gaussian Splat** of the shot (Brush, Mac), shows it
 > in the node; new Stabilize modes, Auto-Ground and solver work on low-parallax shots. Screen Comp
@@ -785,6 +789,8 @@ Physical Camera), world position, normals, the 3D Scene viewer with a dense clou
 cards straight into an Action in the Batch, **GMask Tracer** from points (axis / shape / both), a **corner pin** from a
 card. Engine jobs can be queued from EXR sequences on disk (`tools/aifx_queue.py`).
 
+**0.4.7:** Gaussian Splat no longer stops with "No module named 'numpy'" (the training step looks in `~/.aifx/flame_pydeps`, like the Camera Analysis window).
+
 **0.4.6:** **Gaussian Splats** (trained with Brush on the Mac and shown in the node); Stabilize Camera (full 3D) / rotation only / Card with Adaptive Auto-Zoom; Auto-Ground; solver work on low-parallax shots; Align 3D Model; Send to Action sets the result camera with linear keys.
 
 **0.4.5:** the Camera Analysis window gets its own numpy + OpenCV (in `~/.aifx/flame_pydeps`, put there by the installer when Flame's Python has none or has an OpenCV that cannot read EXR, as `opencv-python` 5.1.0 is built) and looks there first: a grey Frame view with "no stored frame for this run" on a run that has its frames is fixed by running the installer and reopening the window. The Frame view says why it has no picture (no OpenCV, an OpenCV without EXR, a run without frames). Nothing the user installed is removed.
@@ -823,8 +829,8 @@ card. Engine jobs can be queued from EXR sequences on disk (`tools/aifx_queue.py
 
 | Build | File | Requirements |
 |---|---|---|
-| macOS | `CameraTrackNative-Tester-0.4.6.zip` | Apple Silicon Mac, 32 GB minimum, Flame 2026/2027 |
-| Linux | `CameraTrackNative-Linux-0.4.6.zip` | Rocky Linux 8.10 / 9.x, NVIDIA driver 560+, 16 GB+ VRAM, Flame 2027 (projection outputs on the CPU) |
+| macOS | `CameraTrackNative-Tester-0.4.7.zip` | Apple Silicon Mac, 32 GB minimum, Flame 2026/2027 |
+| Linux | `CameraTrackNative-Linux-0.4.7.zip` | Rocky Linux 8.10 / 9.x, NVIDIA driver 560+, 16 GB+ VRAM, Flame 2027 (projection outputs on the CPU) |
 
 The installer shares the engine folder of any other Higgins Post engine node already installed, adds SciPy and
 Depth Anything 3 (Large, 1.6 GB, Apache-2.0 — no Hugging Face account needed) and the Flame hooks. Isolate (SAM3) uses
