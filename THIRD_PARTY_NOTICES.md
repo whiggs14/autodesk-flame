@@ -70,7 +70,7 @@ For each of the two notices above:
 
 The AIFX build also lists OpenSSL, cpp-httplib, IXWebSocket and spdlog as dependencies; the native plugins do not use
 them, and none of their code ends up in the published plugin binaries (checked on every Mac and Linux binary of the
-1 Dec 2026 kits).
+1 Dec and 9 Dec 2026 kits).
 
 ## 2. Third-party source code carried in some kits
 
@@ -104,5 +104,11 @@ Models such as LTX-2.5 and its IC-LoRAs (Lightricks LTX-2 Community License), SA
 Sapiens2 (Meta Sapiens2 licence), Depth Anything 3 and others are not part of these kits and are NOT covered by
 the BSD licence above. The installers download them under their own licences - gated ones under your own
 Hugging Face account after you accept their terms. Each node's section of the README lists its models and
-licences. Python packages (PyTorch, ONNX Runtime, SciPy and others) are installed from PyPI under their own
-licences.
+licences. Python packages (PyTorch, ONNX Runtime, SciPy, trimesh, scikit-image, requests and others) are installed from
+PyPI under their own licences.
+
+Also downloaded at install, pinned and checked against a SHA-256, each under its own licence:
+- DRUNet colour weights (Zhang et al., DPIR / KAIR release v1.0) for Denoise Native's Analyze Neural Pilot - MIT,
+  Copyright (c) 2019 Kai Zhang; the licence file is put next to the weights.
+- Brush v0.3.0 (Arthur Brussee) for Camera Track Native's Gaussian Splat training on the Mac - Apache-2.0; its
+  LICENSE file comes with it.
