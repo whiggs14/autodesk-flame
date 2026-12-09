@@ -118,6 +118,17 @@ No ComfyUI, no shared folders, no cloud.
 > grainy and aliased), Interlace split from Flicker, Bloom Threshold, Edge Softness that feathers only the matte, Backlight
 > Falloff on every type, "Same as the plate" content colour, Screen Type that keeps your edits. `bash hp-update.sh --only screencomp`.
 
+> **9 Dec - every kit updated; Camera Track 0.4.6 (Gaussian Splats); Screen Comp 0.1.5 (planar tracker); Regrain 0.4.4
+> (spectral grain); hooks 1.14 (Higgins Post Manager):** Camera Track trains a **Gaussian Splat** of the shot (Brush, Mac), shows it
+> in the node and sends it to Flame 2028 Actions; new Stabilize modes, Auto-Ground and solver work on low-parallax shots. Screen Comp
+> gets a built-in **planar tracker**. The GPU nodes render through Flame's **OpenFX Metal** path in Flame 2027.2 and later. Background
+> and Object Removal can use **Nano Banana 3** (Google, cloud, your own API key). The LTX nodes have an opt-in **fp8** mode on NVIDIA
+> (same matte, half the transformer memory). Stop Render answers at once. Denoise's Analyze Neural Pilot works in the published kits.
+> **Hooks 1.14**: the **Higgins Post Manager** (Python > Higgins Post > Check for Updates...) installs, updates and removes kits with
+> your admin password asked once; the updater no longer stops on Macs without Xcode's command line tools; installers that set up
+> the engine folder offer to keep an earlier one. `bash hp-update.sh` updates everything; `FlameHooks-Hotfix-1.14.zip` (Mac and
+> Linux, one zip) or `bash hp-update.sh --only hooks` installs just the hooks.
+
 > **3 Dec, evening - Camera Track Native 0.4.5:** the Camera Analysis window opens but its Frame view is grey ("no stored frame
 > for this run")? The OpenCV in Flame's Python cannot read EXR: `opencv-python` 5.1.0, which an install without a version brings
 > on macOS 15 and later, is built without it, and the window reads the run's frames as EXR. The installer now gives the window
@@ -190,6 +201,8 @@ runs on small subjects, and a built-in Track Box tracker drives that box without
 **Motion Detail** (x2 / x4 / x8 / Auto) repeats frames inside LTX's 8-frame latents so fast motion keeps its matte
 and its motion blur; Auto picks the repeat per frame from a quick motion analysis and only spends the time on fast frames.
 
+**0.9.21:** **Auto Vertices** for the GMask Tracer export (points per contour estimated from the matte, within Target Error); an opt-in fp8 mode on NVIDIA; Stop Render answers at once; new installers, hooks 1.14.
+
 **0.9.20:** **GMask Export** page (the matte as native Flame GMask Tracer setups: shape vertices, Axis or both, several shapes, Add to Batch); audit hardening; engine sync.
 
 **0.9.18:** engine sync (the Extend Native task, the Fill from Shot module, a cold LTX reload when the Mac GPU "gather" flake in the prompt encoder survives the first retry, a clear message for a Detail Pass without Upscale Native) and hooks 1.10 - nothing else changes in this node.
@@ -216,8 +229,8 @@ and its motion blur; Auto picks the repeat per frame from a quick motion analysi
 
 | Build | File | Requirements |
 |---|---|---|
-| macOS | `MatteLTXNative-Tester-0.9.20.zip` | Apple Silicon Mac, 128 GB recommended (64 GB minimum), Flame 2026/2027 |
-| Linux | `MatteLTXNative-Linux-0.9.20.zip` | Rocky Linux 8.10 / 9.x, NVIDIA driver 560+, 24 GB+ VRAM (60 GB+ runs fully on the GPU), Flame 2027 |
+| macOS | `MatteLTXNative-Tester-0.9.21.zip` | Apple Silicon Mac, 128 GB recommended (64 GB minimum), Flame 2026/2027 |
+| Linux | `MatteLTXNative-Linux-0.9.21.zip` | Rocky Linux 8.10 / 9.x, NVIDIA driver 560+, 24 GB+ VRAM (60 GB+ runs fully on the GPU), Flame 2027 |
 
 Each zip contains the plugin, the Python engine and an installer; the installer downloads the models
 (~56 GB) under your own Hugging Face account. Read `Read Me First.txt` / `README.txt` inside the zip.
@@ -269,6 +282,8 @@ Flame cannot change a node's resolution, so: Resize the plate to the final size,
 Input Colour is read from the clip's colour-space tag automatically on Flame 2026.1+ (S-Log3, ARRI LogC3/LogC4,
 scene-linear) so log plates are converted for the model and back.
 
+**0.5.12:** engine sync, new installers, hooks 1.14.
+
 **0.5.11:** audit hardening, engine sync (memory check before a job, SeedVR2 tiles by the target size, NaN-safe plates).
 
 **0.5.9:** engine sync (the Extend Native task, the Fill from Shot module, a cold LTX reload when the Mac GPU "gather" flake in the prompt encoder survives the first retry, a clear message for a Detail Pass without Upscale Native) and hooks 1.10 - nothing else changes in this node.
@@ -297,8 +312,8 @@ scene-linear) so log plates are converted for the model and back.
 
 | Build | File | Requirements |
 |---|---|---|
-| macOS | `UpscaleNative-Tester-0.5.11.zip` | Apple Silicon Mac, 32 GB minimum (64 GB for the 7B models), Flame 2026/2027 |
-| Linux | `UpscaleNative-Linux-0.5.11.zip` | Rocky Linux 8.10 / 9.x, NVIDIA driver 560+, 12 GB+ VRAM (24 GB+ for 7B), Flame 2027 |
+| macOS | `UpscaleNative-Tester-0.5.12.zip` | Apple Silicon Mac, 32 GB minimum (64 GB for the 7B models), Flame 2026/2027 |
+| Linux | `UpscaleNative-Linux-0.5.12.zip` | Rocky Linux 8.10 / 9.x, NVIDIA driver 560+, 12 GB+ VRAM (24 GB+ for 7B), Flame 2027 |
 
 The installer downloads SeedVR2 3B + VAE (7 GB; the 7B models are optional, 16.5 GB each) — Apache-2.0, no
 Hugging Face account needed. If Matte LTX Native is installed, Upscale Native shares its engine folder and
@@ -320,6 +335,8 @@ leaves between windows. Input Colour is read from the clip's colour-space tag on
 Lens Blur Native's Input3, but it is a plain grey depth pass (near = black) you can use anywhere.
 DA3 Metric depth comes out in real metres (scaled by the field of view DA3-Large estimates), and Output: Raw Depth feeds
 Lens Blur Native's Physical Camera.
+
+**0.3.11:** engine sync, new installers, hooks 1.14.
 
 **0.3.10:** audit hardening, Near / Far to 10000 m, engine sync.
 
@@ -347,8 +364,8 @@ Lens Blur Native's Physical Camera.
 
 | Build | File | Requirements |
 |---|---|---|
-| macOS | `DepthNative-Tester-0.3.10.zip` | Apple Silicon Mac, 16 GB minimum (32 GB recommended), Flame 2026/2027 |
-| Linux | `DepthNative-Linux-0.3.10.zip` | Rocky Linux 8.10 / 9.x, NVIDIA driver 560+, 8 GB+ VRAM (16 GB for DA3 at 1008 px), Flame 2027 |
+| macOS | `DepthNative-Tester-0.3.11.zip` | Apple Silicon Mac, 16 GB minimum (32 GB recommended), Flame 2026/2027 |
+| Linux | `DepthNative-Linux-0.3.11.zip` | Rocky Linux 8.10 / 9.x, NVIDIA driver 560+, 8 GB+ VRAM (16 GB for DA3 at 1008 px), Flame 2027 |
 
 The installer downloads DA3 Large (1.6 GB) and Video Depth Anything Small (0.1 GB); DA3 Metric (1.3 GB) is optional —
 all Apache-2.0, no Hugging Face account needed. Shares the engine folder with Matte LTX Native / Upscale Native if present.
@@ -369,6 +386,8 @@ Labs' **FLUX.2 Klein 4B** (lighter, faster). Cloud engine: Google's **Nano Banan
 leaves the workstation unless that engine is selected). Moving mode propagates the still through a shot with LTX
 in/outpainting when Matte LTX Native is installed alongside. Variations, seed, reference strength, Matte Area
 (chroma screen / paint grey), Input Colour from the clip's colour-space tag on Flame 2026.1+.
+
+**0.3.11:** **Nano Banana 3 (cloud)** engine (Google; your own API key); engine sync, new installers, hooks 1.14.
 
 **0.3.10:** Matte Area **Add to the picture (edit)**; audit hardening; engine sync.
 
@@ -396,8 +415,8 @@ in/outpainting when Matte LTX Native is installed alongside. Variations, seed, r
 
 | Build | File | Requirements |
 |---|---|---|
-| macOS | `BackgroundNative-Tester-0.3.10.zip` | Apple Silicon Mac, 32 GB minimum (64 GB for Qwen-Image-Edit), Flame 2026/2027 |
-| Linux | `BackgroundNative-Linux-0.3.10.zip` | Rocky Linux 8.10 / 9.x, NVIDIA driver 560+, 12 GB+ VRAM (24 GB for Qwen-Image-Edit), Flame 2027 |
+| macOS | `BackgroundNative-Tester-0.3.11.zip` | Apple Silicon Mac, 32 GB minimum (64 GB for Qwen-Image-Edit), Flame 2026/2027 |
+| Linux | `BackgroundNative-Linux-0.3.11.zip` | Rocky Linux 8.10 / 9.x, NVIDIA driver 560+, 12 GB+ VRAM (24 GB for Qwen-Image-Edit), Flame 2027 |
 
 The installer downloads the local model(s) you choose — Qwen-Image-Edit-2511 + Lightning (55 GB) and/or FLUX.2 Klein 4B
 (15 GB), both Apache-2.0, no Hugging Face account needed — and offers the gated LTX In/Outpainting IC-LoRA for Moving
@@ -418,6 +437,8 @@ places it inside a matte on the plate: draw a matte where the element should liv
 the prompt, press Generate. The node stores the element with its own alpha and outputs it premultiplied + alpha for your
 own comp, or a quick Over / Screen / Add in place. Fit to matte (stretch / inside / cover), plate colour match, fade at
 the matte edge, luminance key with threshold / softness / grow, Input Colour from the clip's tag on Flame 2026.1+.
+
+**0.4.13:** engine sync, new installers, hooks 1.14.
 
 **0.4.12:** Water in Plate without the subject's ghost and steadier in playback, a clearer wind arrow, a placeable sun; Look changes after Generate no longer fail; engine sync.
 
@@ -447,8 +468,8 @@ the matte edge, luminance key with threshold / softness / grow, Input Colour fro
 
 | Build | File | Requirements |
 |---|---|---|
-| macOS | `ElementNative-Tester-0.4.12.zip` | Apple Silicon Mac, 64 GB recommended, Flame 2027, **Matte LTX Native 0.8+ installed** |
-| Linux | `ElementNative-Linux-0.4.12.zip` | Rocky Linux 8.10 / 9.x, NVIDIA driver 560+, 24 GB VRAM, Flame 2027, **Matte LTX Native 0.8+ installed** |
+| macOS | `ElementNative-Tester-0.4.13.zip` | Apple Silicon Mac, 64 GB recommended, Flame 2027, **Matte LTX Native 0.8+ installed** |
+| Linux | `ElementNative-Linux-0.4.13.zip` | Rocky Linux 8.10 / 9.x, NVIDIA driver 560+, 24 GB VRAM, Flame 2027, **Matte LTX Native 0.8+ installed** |
 
 It uses the LTX-2.5 model and Python engine that Matte LTX Native installs, plus the **Gemma-4 12B text encoder** (26 GB,
 from the same gated Lightricks/LTX-2.5 repository) that LTX needs for the prompt — Matte LTX Native does not install it, so
@@ -472,6 +493,8 @@ the gain above a chosen SDR level and never darkens; Whole image gives the model
 Start, HDR Strength and Range are live; Gain map and SDR-linearised outputs for checking. A matte on the Front limits where
 it applies. Optional **Depth**, **Normals** and **Hero Matte** passes (Depth Anything 3, LTX Alpha Gen) come out of the same
 Generate as extra Output choices — with Follow Duplicates, one compute feeds an HDR / depth / normals / matte set of nodes.
+
+**0.3.11:** engine sync, new installers, hooks 1.14.
 
 **0.3.10:** audit hardening (normals signs, gain interpolated in log); engine sync.
 
@@ -499,8 +522,8 @@ Generate as extra Output choices — with Follow Duplicates, one compute feeds a
 
 | Build | File | Requirements |
 |---|---|---|
-| macOS | `HDRNative-Tester-0.3.10.zip` | Apple Silicon Mac, 64 GB recommended, Flame 2027, **Matte LTX Native 0.8+ installed** |
-| Linux | `HDRNative-Linux-0.3.10.zip` | Rocky Linux 8.10 / 9.x, NVIDIA driver 560+, 24 GB VRAM, Flame 2027, **Matte LTX Native 0.8+ installed** |
+| macOS | `HDRNative-Tester-0.3.11.zip` | Apple Silicon Mac, 64 GB recommended, Flame 2027, **Matte LTX Native 0.8+ installed** |
+| Linux | `HDRNative-Linux-0.3.11.zip` | Rocky Linux 8.10 / 9.x, NVIDIA driver 560+, 24 GB VRAM, Flame 2027, **Matte LTX Native 0.8+ installed** |
 
 Uses the LTX-2.5 model and Python engine that Matte LTX Native installs, plus a 1.3 GB LoRA that is gated on Hugging Face:
 accept the licence on the model page, and the installer downloads it under your login.
@@ -520,6 +543,8 @@ matches the plate at that frame follow the plate's lighting over the shot. The F
 and applied; Input Colour follows the clip's colour-space tag on Flame 2026.1+. The transform is deterministic,
 keyframeable and exports as a 33³ `.cube` LUT.
 
+**0.7.2:** **surround sampling** around the Front matte (seam / smart surround, Gap and Width), Anchor measures in that ring; Flame 2027.2+ Metal render path.
+
 **0.7.1:** three pages (Match / Fine Tune / Selectives) with a plain What It Does line, Anchor at Reference Frame and selectives together, no black spots in a soft matte, faster; audit hardening.
 
 **0.6.4:** the **AI Look target is gone** (its colour-grade LoRA had no stated licence): the node always matches to the Reference statistics; saved setups load unchanged; the installer no longer touches the engine.
@@ -538,8 +563,8 @@ keyframeable and exports as a 33³ `.cube` LUT.
 
 | Build | File | Requirements |
 |---|---|---|
-| macOS | `ColourMatchNative-Tester-0.7.1.zip` | Apple Silicon Mac, Flame 2026/2027 |
-| Linux | `ColourMatchNative-Linux-0.7.1.zip` | Rocky Linux 8.10 / 9.x, Flame 2027 |
+| macOS | `ColourMatchNative-Tester-0.7.2.zip` | Apple Silicon Mac, Flame 2026/2027 |
+| Linux | `ColourMatchNative-Linux-0.7.2.zip` | Rocky Linux 8.10 / 9.x, Flame 2027 |
 
 ### Models and licences
 - None: pure C++ (OpenFX, BSD-3). The AI Look target of 0.6.3 and earlier, and its colour-grade LoRA, are gone.
@@ -559,6 +584,8 @@ Mac, Vulkan on Linux; Use GPU checkbox), else all CPU cores. New in 0.5: **Worki
 is done in linear), **Add Beyond the Matte** (unmixes soft and defocused edges against the Background; with a despill it
 clears the light despilled-screen line on blue / green screen) and **Screen Sample Inset** for Pixel Spread.
 
+**0.7.5:** Flame 2027.2+ OpenFX Metal render path (frames stay on the GPU).
+
 **0.7.4:** Spill Difference measures itself against the screen on log / linear plates; audit hardening.
 
 **0.7.2:** an unreadable Front left the output unwritten - fixed; Beyond sizes right at proxy; anamorphic plates; the CPU prep runs outside the GPU lock.
@@ -569,8 +596,8 @@ clears the light despilled-screen line on blue / green screen) and **Screen Samp
 
 | Build | File | Requirements |
 |---|---|---|
-| macOS | `AdditiveKeyNative-Tester-0.7.4.zip` | Apple Silicon Mac, Flame 2026/2027 |
-| Linux | `AdditiveKeyNative-Linux-0.7.4.zip` | Rocky Linux 8.10 / 9.x, Flame 2027 |
+| macOS | `AdditiveKeyNative-Tester-0.7.5.zip` | Apple Silicon Mac, Flame 2026/2027 |
+| Linux | `AdditiveKeyNative-Linux-0.7.5.zip` | Rocky Linux 8.10 / 9.x, Flame 2027 |
 
 ## Lens Blur Native
 
@@ -597,6 +624,8 @@ length, f-stop and focus distance in metres on a Camera tab, with Analyze Camera
 focus breathing. A Focus Pull tab keys a rack focus between two picked points, Refine Z to Plate snaps a low-res Z onto the
 picture's edges, and out-of-focus foreground edges stay soft over a sharp background.
 
+**0.9.15:** Flame 2027.2+ OpenFX Metal render path (frames stay on the GPU).
+
 **0.9.14:** a full audit's fixes; the frames the render reads are declared to Flame (Lock Focus Depth, Focus Breathing).
 
 **0.9.12:** **Lens Model page - a ray-traced lens**: real rays through a lens prescription (Double Gauss, wide, tele, fisheye or your own PBRT `.dat`) scaled to the Camera page's focal length - cat's eye from the glass, coma / astigmatism towards the corners, bright-rim far bokeh and soft near bokeh, dispersion fringes; Optical Errors, Front Filter (dirt, scratches, rain, shimmer), Hood. Faster FFT path (HD GPU 89 -> 56 ms), anamorphic plates (round bokeh after the desqueeze), proxy = full res, code-audit fixes.
@@ -613,8 +642,8 @@ picture's edges, and out-of-focus foreground edges stay soft over a sharp backgr
 
 | Build | File | Requirements |
 |---|---|---|
-| macOS | `LensBlurNative-Tester-0.9.14.zip` | Apple Silicon Mac, Flame 2026/2027 |
-| Linux | `LensBlurNative-Linux-0.9.14.zip` | Rocky Linux 8.10 / 9.x, Flame 2027 |
+| macOS | `LensBlurNative-Tester-0.9.15.zip` | Apple Silicon Mac, Flame 2026/2027 |
+| Linux | `LensBlurNative-Linux-0.9.15.zip` | Rocky Linux 8.10 / 9.x, Flame 2027 |
 
 ## Denoise Native
 
@@ -629,6 +658,8 @@ colour noise; **Strand Detail** smooths along hair, lashes and wires (never acro
 softened texture. **Noise Level (%)** shifts the whole profile in one move. Also: noise-gated sharpen, Mix Original,
 global or zoned **Deflicker**, inside / outside the Front matte, and QC views (Compare wipe, Removed Noise, Detail Loss,
 Temporal Coverage, Measure Sharpness). Inputs: **Front** (the plate), optional **Vectors** (Motion Vectors Native's Forward Vectors).
+
+**0.4.7:** faster on the Mac GPU; Sample Box anchored across frames with Auto Box; **Analyze Neural Pilot** works (the installer adds DRUNet's weights to the engine); Metal render path.
 
 **0.4.6:** audit hardening, tidier pages, Temporal Strength follows keys on a background render.
 
@@ -650,8 +681,8 @@ Temporal Coverage, Measure Sharpness). Inputs: **Front** (the plate), optional *
 
 | Build | File | Requirements |
 |---|---|---|
-| macOS | `DenoiseNative-Tester-0.4.6.zip` | Apple Silicon Mac, Flame 2026/2027 (GPU: Metal) |
-| Linux | `DenoiseNative-Linux-0.4.6.zip` | Rocky Linux 8.10 / 9.x, Flame 2027 (GPU: NVIDIA driver with Vulkan; CPU otherwise) |
+| macOS | `DenoiseNative-Tester-0.4.7.zip` | Apple Silicon Mac, Flame 2026/2027 (GPU: Metal) |
+| Linux | `DenoiseNative-Linux-0.4.7.zip` | Rocky Linux 8.10 / 9.x, Flame 2027 (GPU: NVIDIA driver with Vulkan; CPU otherwise) |
 
 ## Optics Native
 
@@ -663,6 +694,8 @@ lens dirt. Front (+ matte) = the element, Back = the plate; **Apply To** Front /
 then click a light to set where the glow starts; Match Light / Match Position fit it to a reference. First tester build.
 
 
+**0.1.4:** Flame 2027.2+ OpenFX Metal render path (frames stay on the GPU).
+
 **0.1.3:** Pick / Match no longer make Flame quit; one over-range pixel on a log Working Space no longer gives a NaN frame.
 
 **0.1.1:** Match Lens during a render could crash - fixed; render races fixed; anamorphic plates (glows round after the desqueeze).
@@ -671,8 +704,8 @@ then click a light to set where the glow starts; Match Light / Match Position fi
 
 | Build | File | Requirements |
 |---|---|---|
-| macOS | `OpticsNative-Tester-0.1.3.zip` | Apple Silicon Mac, Flame 2026/2027 (GPU: Metal) |
-| Linux | `OpticsNative-Linux-0.1.3.zip` | Rocky Linux 8.10 / 9.x, Flame 2027 (CPU) |
+| macOS | `OpticsNative-Tester-0.1.4.zip` | Apple Silicon Mac, Flame 2026/2027 (GPU: Metal) |
+| Linux | `OpticsNative-Linux-0.1.4.zip` | Rocky Linux 8.10 / 9.x, Flame 2027 (CPU) |
 
 ## Screen Comp Native
 
@@ -689,6 +722,8 @@ corner radius, Power On / Off looks by era, Trim Content Bars. Outputs: Result /
 Emission Only. First tester build.
 
 
+**0.1.5:** built-in **planar tracker** (Track tab: forward / backward, Track Region, occlusion bridging), Load Mocha Corners / Point Tracks, Match Pin Order, Bezel Margin.
+
 **0.1.4:** Misconvergence, Persistence / Response, curved-glass reflection, Mura, Display Gamma; audit hardening.
 
 **0.1.2:** **Pins from Front Matte** (this frame, or every frame of a tracked matte) and **Front Matte Is** = the occluder / **the screen** (the picture cut to the matte: a curved CRT keeps its shape) / ignored. **Move Picture** (Offset, Scale, Rotate) slides the picture under the glass; the pins stay the glass with its corners, bezel, feather and matte. **Graphics input (Input4)**: a channel bug, lower third or caption over the picture or pinned to the display, **Blend** Auto / Over / Add / Luma (a graphic on black needs no matte), Opacity, and its own **Move Graphics** (Zoom, Offset, Rotate). **Picture Detail** renders the picture at x1-x4 the display's pixel count while grille, scanlines and noise keep the display's pitch; **Structure Scale** draws the grille at x1-x8 the pixel as a look - at x1 the structure fades where the camera cannot resolve it instead of beating as moire, and the camera pixel is always integrated with the structure on. The content is **resampled into the raster with a Mitchell area filter**: a 4K clip on a 640 x 480 CRT is clean and crisp. **Interlace** split from Flicker, **Bloom Threshold**, Edge Softness feathers only the matte, Backlight Falloff / Corners on every type, Content Is **Same as the plate**, Rolling Bar at the clip's frame rate, Screen Type keeps edited settings (Apply Type Preset resets).
@@ -699,8 +734,8 @@ Emission Only. First tester build.
 
 | Build | File | Requirements |
 |---|---|---|
-| macOS | `ScreenCompNative-Tester-0.1.4.zip` | Apple Silicon Mac, Flame 2026/2027 (GPU: Metal) |
-| Linux | `ScreenCompNative-Linux-0.1.4.zip` | Rocky Linux 8.10 / 9.x, Flame 2027 (CPU) |
+| macOS | `ScreenCompNative-Tester-0.1.5.zip` | Apple Silicon Mac, Flame 2026/2027 (GPU: Metal) |
+| Linux | `ScreenCompNative-Linux-0.1.5.zip` | Rocky Linux 8.10 / 9.x, Flame 2027 (CPU) |
 
 ## Regrain Native
 
@@ -715,6 +750,8 @@ was removed shows through. Modes for plate grain only or new grain everywhere; g
 Previous / Next, delete with a week to undo), in a folder every machine can share (Python > Higgins Post > Setup... > Grain Profiles). QC views: the grain on grey, the changed-area key, and result vs original x10.
 Inputs: **Front** (comp), **Back** (Degrained), **Input3** Original, **Input4** Matte, **Input5** Grain from another Regrain.
 
+**0.4.4:** **Spectral (Multi-Zone)** grain, Voronoi Sample Box, Changed Area Grain (DasGrain-style), curves from the Denoise pipe, a colour-shift warning; Metal render path.
+
 **0.4.3:** audit hardening; the colour log is off by default.
 
 **0.4.1:** the **Grain Profile** input reads the Denoise node's matte at **any bit depth** - 8 / 10 / 12-bit batches as well as float, no conversion - with the plate's colour space (Input Colour = Auto follows the Denoise node). Integer batches need Denoise 0.4.3.
@@ -727,8 +764,8 @@ Inputs: **Front** (comp), **Back** (Degrained), **Input3** Original, **Input4** 
 
 | Build | File | Requirements |
 |---|---|---|
-| macOS | `RegrainNative-Tester-0.4.3.zip` | Apple Silicon Mac, Flame 2026/2027 |
-| Linux | `RegrainNative-Linux-0.4.3.zip` | Rocky Linux 8.10 / 9.x, Flame 2027 |
+| macOS | `RegrainNative-Tester-0.4.4.zip` | Apple Silicon Mac, Flame 2026/2027 |
+| Linux | `RegrainNative-Linux-0.4.4.zip` | Rocky Linux 8.10 / 9.x, Flame 2027 |
 
 ## Camera Track Native
 
@@ -747,6 +784,8 @@ focal + sensor, scale from a measured distance. Outputs: depth (near..far and me
 Physical Camera), world position, normals, the 3D Scene viewer with a dense cloud. Export: **FBX** camera + points +
 cards straight into an Action in the Batch, **GMask Tracer** from points (axis / shape / both), a **corner pin** from a
 card. Engine jobs can be queued from EXR sequences on disk (`tools/aifx_queue.py`).
+
+**0.4.6:** **Gaussian Splats** (trained with Brush on the Mac, shown in the node, sent to Flame 2028 Actions); Stabilize Camera (full 3D) / rotation only / Card with Adaptive Auto-Zoom; Auto-Ground; solver work on low-parallax shots; Align 3D Model; Send to Action sets the result camera with linear keys.
 
 **0.4.5:** the Camera Analysis window gets its own numpy + OpenCV (in `~/.aifx/flame_pydeps`, put there by the installer when Flame's Python has none or has an OpenCV that cannot read EXR, as `opencv-python` 5.1.0 is built) and looks there first: a grey Frame view with "no stored frame for this run" on a run that has its frames is fixed by running the installer and reopening the window. The Frame view says why it has no picture (no OpenCV, an OpenCV without EXR, a run without frames). Nothing the user installed is removed.
 
@@ -784,8 +823,8 @@ card. Engine jobs can be queued from EXR sequences on disk (`tools/aifx_queue.py
 
 | Build | File | Requirements |
 |---|---|---|
-| macOS | `CameraTrackNative-Tester-0.4.5.zip` | Apple Silicon Mac, 32 GB minimum, Flame 2026/2027 |
-| Linux | `CameraTrackNative-Linux-0.4.5.zip` | Rocky Linux 8.10 / 9.x, NVIDIA driver 560+, 16 GB+ VRAM, Flame 2027 (projection outputs on the CPU) |
+| macOS | `CameraTrackNative-Tester-0.4.6.zip` | Apple Silicon Mac, 32 GB minimum, Flame 2026/2027 |
+| Linux | `CameraTrackNative-Linux-0.4.6.zip` | Rocky Linux 8.10 / 9.x, NVIDIA driver 560+, 16 GB+ VRAM, Flame 2027 (projection outputs on the CPU) |
 
 The installer shares the engine folder of any other Higgins Post engine node already installed, adds SciPy and
 Depth Anything 3 (Large, 1.6 GB, Apache-2.0 — no Hugging Face account needed) and the Flame hooks. Isolate (SAM3) uses
@@ -809,6 +848,8 @@ where that part of the picture is uncovered and taken from there (tone-matched);
 spatial fill. On the Mac the fill runs on the GPU (Metal); Linux runs on every core.
 
 
+**0.6.1:** Flame 2027.2+ OpenFX Metal render path (frames stay on the GPU).
+
 **0.6:** Spread Mode Expansion / Contraction, then **Pixel Spread 2**: true GPU Push-Pull edge extend, GPU Stretch, linear-light premultiply (log plates keep their edges), Edge Gain / Saturation, Match Grain, Backward Vectors.
 
 **0.4.1:** GPU = CPU in Texture (a GPU bug left stale values in the match field - fills up to 1.0 off), memory bounded (a UHD render could take 13.5 GB), a stale-cache fix, anamorphic plates.
@@ -817,8 +858,8 @@ spatial fill. On the Mac the fill runs on the GPU (Metal); Linux runs on every c
 
 | Build | File | Requirements |
 |---|---|---|
-| macOS | `PixelSpreadNative-Tester-0.6.zip` | Apple Silicon Mac, Flame 2026/2027 |
-| Linux | `PixelSpreadNative-Linux-0.6.zip` | Rocky Linux 8.10 / 9.x, Flame 2027 |
+| macOS | `PixelSpreadNative-Tester-0.6.1.zip` | Apple Silicon Mac, Flame 2026/2027 |
+| Linux | `PixelSpreadNative-Linux-0.6.1.zip` | Rocky Linux 8.10 / 9.x, Flame 2027 |
 
 ## Motion Vectors Native
 
@@ -839,6 +880,8 @@ and backward motion and an ST map chained from a Reference Frame are stored with
   its own animated GMask in one **GMask Tracer** setup (`<run>_shapes.mask`), keyed every frame; covered vertices follow
   the rest of the shape. The `aifx_autorefresh` hook adds a GMask Tracer node loaded with it to the Batch, wired to the
   same clip. GMask (check) previews the shapes, and follows the GMask by itself while you edit it.
+
+**0.2.11:** Flame 2027.2+ Metal render path; engine sync, new installers, hooks 1.14.
 
 **0.2.10:** the Front matte holds Paint Carry back, long 2K clips no longer run out of memory, no black first / last frame; engine sync.
 
@@ -870,8 +913,8 @@ and backward motion and an ST map chained from a Reference Frame are stored with
 
 | Build | File | Requirements |
 |---|---|---|
-| macOS | `MotionVectorsNative-Tester-0.2.10.zip` | Apple Silicon Mac, 16 GB minimum, Flame 2026.1/2027, **a Higgins Post engine kit installed** (Depth Native is the lightest) |
-| Linux | `MotionVectorsNative-Linux-0.2.10.zip` | Rocky Linux 8.10 / 9.x, NVIDIA driver 560+, 8 GB+ VRAM, Flame 2027, **a Higgins Post engine kit installed** |
+| macOS | `MotionVectorsNative-Tester-0.2.11.zip` | Apple Silicon Mac, 16 GB minimum, Flame 2026.1/2027, **a Higgins Post engine kit installed** (Depth Native is the lightest) |
+| Linux | `MotionVectorsNative-Linux-0.2.11.zip` | Rocky Linux 8.10 / 9.x, NVIDIA driver 560+, 8 GB+ VRAM, Flame 2027, **a Higgins Post engine kit installed** |
 
 No downloads: the SEA-RAFT weights (Small 34 MB, Medium 75 MB) ship in the kit. The installer finds the engine folder of
 an installed Higgins Post kit, adds the flow engine files and the weights, installs the plugin and updates the Flame hooks.
@@ -889,6 +932,8 @@ directional, low golden side sun, soft overcast, strong backlight with rim…), 
 daylight to night, with an optional description. The Front's matte limits where it applies (Blend mixes it in), Input
 Colour follows the clip's tag on Flame 2026.1+, and a Z depth on Input3 gives a Normals output. Press Generate once — the
 result is stored with the node and renders instantly.
+
+**0.1.20:** **Keep Plate Detail** and Detail Radius carry the plate's fine detail through the relight; engine sync, hooks 1.14.
 
 **0.1.19:** **Plate Lock**, **New Seed**, the matte applied live at render, the prompt added to Sun mode; Auto encoding sends a display picture; engine sync.
 
@@ -916,8 +961,8 @@ result is stored with the node and renders instantly.
 
 | Build | File | Requirements |
 |---|---|---|
-| macOS | `RelightNative-Tester-0.1.19.zip` | Apple Silicon Mac, 64 GB recommended, Flame 2026.1/2027, **Matte LTX Native 0.8+ installed** |
-| Linux | `RelightNative-Linux-0.1.19.zip` | Rocky Linux 8.10 / 9.x, NVIDIA driver 560+, 24 GB VRAM, Flame 2027, **Matte LTX Native 0.8+ installed** |
+| macOS | `RelightNative-Tester-0.1.20.zip` | Apple Silicon Mac, 64 GB recommended, Flame 2026.1/2027, **Matte LTX Native 0.8+ installed** |
+| Linux | `RelightNative-Linux-0.1.20.zip` | Rocky Linux 8.10 / 9.x, NVIDIA driver 560+, 24 GB VRAM, Flame 2027, **Matte LTX Native 0.8+ installed** |
 
 Uses the LTX-2.5 model and Python engine that Matte LTX Native installs, plus two LoRAs (Relight, Day-To-Night) and the
 Gemma-4 12B text encoder for the prompt (26 GB; Matte LTX Native does not install it), all gated on Hugging Face: accept
@@ -935,6 +980,8 @@ untouched. For static backgrounds it can first paint the object out of the first
 IC-LoRA to remove every person and vehicle (and their shadows) by prompt, the matte limiting where it is used. **Fill from
 Shot** brings in what other frames of the shot saw behind the object (guide the model, or keep it as the clean plate). Matte grow /
 feather, optional notes about what is behind the object, Input Colour from the clip's tag on Flame 2026.1+.
+
+**0.2.11:** **LTX in/outpainting + Nano Banana 3 clean frame** (Google, cloud, your own API key); engine sync, hooks 1.14.
 
 **0.2.10:** thin lines (road markings, cables) filled from beside them, no grey patches, frame-edge strips mirrored for the image models; engine sync.
 
@@ -964,8 +1011,8 @@ feather, optional notes about what is behind the object, Input Colour from the c
 
 | Build | File | Requirements |
 |---|---|---|
-| macOS | `ObjectRemovalNative-Tester-0.2.10.zip` | Apple Silicon Mac, 64 GB recommended, Flame 2026.1/2027, **Matte LTX Native 0.8+ installed** |
-| Linux | `ObjectRemovalNative-Linux-0.2.10.zip` | Rocky Linux 8.10 / 9.x, NVIDIA driver 560+, 24 GB VRAM, Flame 2027, **Matte LTX Native 0.8+ installed** |
+| macOS | `ObjectRemovalNative-Tester-0.2.11.zip` | Apple Silicon Mac, 64 GB recommended, Flame 2026.1/2027, **Matte LTX Native 0.8+ installed** |
+| Linux | `ObjectRemovalNative-Linux-0.2.11.zip` | Rocky Linux 8.10 / 9.x, NVIDIA driver 560+, 24 GB VRAM, Flame 2027, **Matte LTX Native 0.8+ installed** |
 
 Uses the LTX-2.5 model and Python engine that Matte LTX Native installs, plus the In/Outpainting and Clean Plate IC-LoRAs
 and the Gemma-4 12B text encoder for the prompt (26 GB; Matte LTX Native does not install it) — all gated on Hugging Face;
@@ -1006,6 +1053,8 @@ untouched. Same run folders, Follow Duplicates, Setup page and renderer as Objec
 - Edge Overlap / Edge Softness, optional notes about what continues beyond the frame (Edit Prompt...), Strength, Seed, Work Res,
   Input Colour from the clip's tag on Flame 2026.1+; output as Extended or Extended + the new area in the alpha for your own comp.
 
+**0.2.3:** engine sync, new installers, hooks 1.14.
+
 **0.2.2:** engine sync (memory check, thin-hole fill, no grey ring with Fill from Shot).
 
 **0.2:** New Area preview, first frame from the Back socket, Detail Pass, Fill from Shot, the seam fix (Flame's filtered plate
@@ -1016,8 +1065,8 @@ mirrored-plate conditioning (a grey fill left a visible band at the seam), the n
 
 | Build | File | Requirements |
 |---|---|---|
-| macOS | `ExtendNative-Tester-0.2.2.zip` | Apple Silicon Mac, 64 GB recommended, Flame 2026.1/2027, **Matte LTX Native 0.8+ installed** |
-| Linux | `ExtendNative-Linux-0.2.2.zip` | Rocky Linux 8.10 / 9.x, NVIDIA driver 560+, 24 GB VRAM, Flame 2027, **Matte LTX Native 0.8+ installed** |
+| macOS | `ExtendNative-Tester-0.2.3.zip` | Apple Silicon Mac, 64 GB recommended, Flame 2026.1/2027, **Matte LTX Native 0.8+ installed** |
+| Linux | `ExtendNative-Linux-0.2.3.zip` | Rocky Linux 8.10 / 9.x, NVIDIA driver 560+, 24 GB VRAM, Flame 2027, **Matte LTX Native 0.8+ installed** |
 
 Uses the LTX-2.5 model and Python engine that Matte LTX Native installs, plus the In/Outpainting IC-LoRA and the Gemma-4 12B
 text encoder for the prompt (26 GB; Matte LTX Native does not install it) - gated on Hugging Face; files Object Removal or
@@ -1041,6 +1090,8 @@ keeps hair, hands and glasses out. Outputs a **UV pass** (R = U, G = V, alpha = 
 into UV space, or the **paint wrapped back over the plate** (Paint page: hold frames, Best View, Morph Content, Difference paint,
 Lock to Plate). **Pins**, **Snap** (landmarks / features / whole mesh) and **Re-solve with Pins** correct a frame and carry it
 through the head. Track once — the mesh per frame is stored with the node and the passes are drawn at plate resolution, instantly.
+
+**0.4.1:** the track holds a face through a turn to full profile; breath ranges with spaces round the dash; Face only / Head (no neck) mesh choices; hooks 1.14.
 
 **0.4:** **winter breath** (Breath page: exhales from the mouth, vapour made here or from an element, Breath over Plate / Breath only / Matte Out), more faces found (BlazeFace full range, Apple Vision on the Mac, dark frames), the track keeps the same person, keyable Select box, track-quality colours.
 
@@ -1072,8 +1123,8 @@ through the head. Track once — the mesh per frame is stored with the node and 
 
 | Build | File | Requirements |
 |---|---|---|
-| macOS | `FaceUVNative-Tester-0.4.zip` | Apple Silicon Mac, 16 GB minimum, Flame 2026.1/2027, **a Higgins Post engine kit installed** (Depth Native is the lightest) |
-| Linux | `FaceUVNative-Linux-0.4.zip` | Rocky Linux 8.10 / 9.x, NVIDIA driver 560+, Flame 2027, **a Higgins Post engine kit installed** |
+| macOS | `FaceUVNative-Tester-0.4.1.zip` | Apple Silicon Mac, 16 GB minimum, Flame 2026.1/2027, **a Higgins Post engine kit installed** (Depth Native is the lightest) |
+| Linux | `FaceUVNative-Linux-0.4.1.zip` | Rocky Linux 8.10 / 9.x, NVIDIA driver 560+, Flame 2027, **a Higgins Post engine kit installed** |
 
 The face models (BlazeFace, MediaPipe mesh and segmenter, SEA-RAFT) and FLAME 2023 Open ship in the kit; the installer adds a
 few small Python packages and downloads the BootsTAPIR checkpoint (200 MB, Google DeepMind) and RealDenseFace (905 MB, Hugging
@@ -1103,14 +1154,16 @@ limb turns, paint another frame and add it - each painted frame covers what it s
 per-frame strip coloured by how well the fix sits; **Nudge / Rotate / Scale** keys, **Snap This Frame** and **Re-solve with Keys**
 correct a frame that slid without tracking again; **Result + Fix Matte in Alpha** for a regrade or regrain of only the fix.
 
+**0.1.1:** engine sync, new installers, hooks 1.14.
+
 **0.1:** first tester build.
 
 **Download:** see the [Releases](../../releases) page.
 
 | Build | File | Requirements |
 |---|---|---|
-| macOS | `BodyTrackingNative-Tester-0.1.zip` | Apple Silicon Mac, 32 GB recommended, Flame 2026.1/2027, **a Higgins Post engine kit installed** (Depth Native is the lightest) |
-| Linux | `BodyTrackingNative-Linux-0.1.zip` | Rocky Linux 8.10 / 9.x, NVIDIA driver 560+, Flame 2027, **a Higgins Post engine kit installed** |
+| macOS | `BodyTrackingNative-Tester-0.1.1.zip` | Apple Silicon Mac, 32 GB recommended, Flame 2026.1/2027, **a Higgins Post engine kit installed** (Depth Native is the lightest) |
+| Linux | `BodyTrackingNative-Linux-0.1.1.zip` | Rocky Linux 8.10 / 9.x, NVIDIA driver 560+, Flame 2027, **a Higgins Post engine kit installed** |
 
 The installer adds scipy / einops and downloads the TAPNext++ checkpoint once (Google DeepMind, 0.5 GB, pinned).
 
@@ -1120,6 +1173,8 @@ The installer adds scipy / einops and downloads the TAPNext++ checkpoint once (G
 ## UV Wrap Native
 
 Wraps a texture painted in UV space (Face UV Native's Unwrap, or any UV / ST map's texture) back onto the picture through a UV pass and comps it over the plate: the other half of Face UV Native - Unwrap, paint, UV Wrap. Front = the painted texture (+ its matte), Back = the plate (+ holdout), Input3 = the UV pass (+ face matte). Nearest / bilinear / bicubic with supersampling, a texture transform to slide the patch, matte erode / feather, Over / Add / Screen in linear light, Hold Frame for a painted still. Pure C++ on the GPU (Metal / Vulkan), no engine.
+
+**0.3.5:** Flame 2027.2+ OpenFX Metal render path (frames stay on the GPU).
 
 **0.3.4:** Light Soft follows keys on a background render; audit hardening.
 
@@ -1135,7 +1190,7 @@ Wraps a texture painted in UV space (Face UV Native's Unwrap, or any UV / ST map
 
 | Build | File | Requirements |
 |---|---|---|
-| macOS | `UVWrapNative-Tester-0.3.4.zip` | Apple Silicon Mac, Flame 2026/2027 |
-| Linux | `UVWrapNative-Linux-0.3.4.zip` | Rocky Linux 8.10 / 9.x, Flame 2027 |
+| macOS | `UVWrapNative-Tester-0.3.5.zip` | Apple Silicon Mac, Flame 2026/2027 |
+| Linux | `UVWrapNative-Linux-0.3.5.zip` | Rocky Linux 8.10 / 9.x, Flame 2027 |
 
 These are test builds from Higgins Post, provided as-is, no warranty.
