@@ -118,13 +118,14 @@ No ComfyUI, no shared folders, no cloud.
 > grainy and aliased), Interlace split from Flicker, Bloom Threshold, Edge Softness that feathers only the matte, Backlight
 > Falloff on every type, "Same as the plate" content colour, Screen Type that keeps your edits. `bash hp-update.sh --only screencomp`.
 
-> **18 Dec - Lens Blur 0.9.16, Optics 0.1.5, Regrain 0.4.5 & Flame Hooks 1.15:** fixes striped / corrupted RGB-only inputs
+> **18 Dec - Lens Blur 0.9.16, Optics 0.1.5, Regrain 0.4.5, Camera Track 0.4.8 & Flame Hooks 1.15:** fixes striped / corrupted RGB-only inputs
 > (Back, Z Depth, Iris, Dirt, HDR Gain, Degrained/Original/Matte/Grain) and viewport glitches / UI freezes on Flame 2027.2+
 > (including M3 Ultra): those three plugins now bypass Flame's OpenFX Metal RGB buffer handoff while keeping full Metal GPU
 > rendering and identical sockets. **Hooks 1.15**: zero Flame idle timers while no engine job is running on Flame 2027.2+
 > (eliminates GMask Tracer spline-drawing hitches; auto-refresh wakes Flame via a Qt queued signal only when a job starts
-> or finishes, and the context hook is event-driven). Update with `bash hp-update.sh --only lensblur optics regrain hooks`
-> (or `FlameHooks-Hotfix-1.15.zip` for hooks only).
+> or finishes, and the context hook is event-driven). **Camera Track 0.4.8**: automatic zoom detection and 3D-first zoom solver
+> (fixes background / back-wall slip on subtle zoom and dolly+zoom shots) plus bundled Hooks 1.15. Update with
+> `bash hp-update.sh --only lensblur optics regrain cameratrack hooks` (or `FlameHooks-Hotfix-1.15.zip` for hooks only).
 
 > **9 Dec, evening - Camera Track Native 0.4.7:** Gaussian Splat no longer stops with "No module named 'numpy'" on a
 > machine where Flame's Python has no numpy of its own: the training step now looks where the installer puts it, as the
@@ -803,6 +804,8 @@ Physical Camera), world position, normals, the 3D Scene viewer with a dense clou
 cards straight into an Action in the Batch, **GMask Tracer** from points (axis / shape / both), a **corner pin** from a
 card. Engine jobs can be queued from EXR sequences on disk (`tools/aifx_queue.py`).
 
+**0.4.8:** Auto-zoom detection and 3D-first zoom solver (shots with a subtle zoom or dolly+zoom now detect focal-length changes automatically and solve in 3D Zoom mode without collapsing into a nodal tripod, fixing back-wall slip); bundles Flame hooks 1.15.
+
 **0.4.7:** Gaussian Splat no longer stops with "No module named 'numpy'" (the training step looks in `~/.aifx/flame_pydeps`, like the Camera Analysis window).
 
 **0.4.6:** **Gaussian Splats** (trained with Brush on the Mac and shown in the node); Stabilize Camera (full 3D) / rotation only / Card with Adaptive Auto-Zoom; Auto-Ground; solver work on low-parallax shots; Align 3D Model; Send to Action sets the result camera with linear keys.
@@ -843,8 +846,8 @@ card. Engine jobs can be queued from EXR sequences on disk (`tools/aifx_queue.py
 
 | Build | File | Requirements |
 |---|---|---|
-| macOS | `CameraTrackNative-Tester-0.4.7.zip` | Apple Silicon Mac, 32 GB minimum, Flame 2026/2027 |
-| Linux | `CameraTrackNative-Linux-0.4.7.zip` | Rocky Linux 8.10 / 9.x, NVIDIA driver 560+, 16 GB+ VRAM, Flame 2027 (projection outputs on the CPU) |
+| macOS | `CameraTrackNative-Tester-0.4.8.zip` | Apple Silicon Mac, 32 GB minimum, Flame 2026/2027 |
+| Linux | `CameraTrackNative-Linux-0.4.8.zip` | Rocky Linux 8.10 / 9.x, NVIDIA driver 560+, 16 GB+ VRAM, Flame 2027 (projection outputs on the CPU) |
 
 The installer shares the engine folder of any other Higgins Post engine node already installed, adds SciPy and
 Depth Anything 3 (Large, 1.6 GB, Apache-2.0 — no Hugging Face account needed) and the Flame hooks. Isolate (SAM3) uses
