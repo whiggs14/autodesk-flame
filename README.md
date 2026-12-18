@@ -118,6 +118,14 @@ No ComfyUI, no shared folders, no cloud.
 > grainy and aliased), Interlace split from Flicker, Bloom Threshold, Edge Softness that feathers only the matte, Backlight
 > Falloff on every type, "Same as the plate" content colour, Screen Type that keeps your edits. `bash hp-update.sh --only screencomp`.
 
+> **18 Dec - Lens Blur 0.9.16, Optics 0.1.5, Regrain 0.4.5 & Flame Hooks 1.15:** fixes striped / corrupted RGB-only inputs
+> (Back, Z Depth, Iris, Dirt, HDR Gain, Degrained/Original/Matte/Grain) and viewport glitches / UI freezes on Flame 2027.2+
+> (including M3 Ultra): those three plugins now bypass Flame's OpenFX Metal RGB buffer handoff while keeping full Metal GPU
+> rendering and identical sockets. **Hooks 1.15**: zero Flame idle timers while no engine job is running on Flame 2027.2+
+> (eliminates GMask Tracer spline-drawing hitches; auto-refresh wakes Flame via a Qt queued signal only when a job starts
+> or finishes, and the context hook is event-driven). Update with `bash hp-update.sh --only lensblur optics regrain hooks`
+> (or `FlameHooks-Hotfix-1.15.zip` for hooks only).
+
 > **9 Dec, evening - Camera Track Native 0.4.7:** Gaussian Splat no longer stops with "No module named 'numpy'" on a
 > machine where Flame's Python has no numpy of its own: the training step now looks where the installer puts it, as the
 > Camera Analysis window does. `bash hp-update.sh --only cameratrack`.
@@ -628,6 +636,8 @@ length, f-stop and focus distance in metres on a Camera tab, with Analyze Camera
 focus breathing. A Focus Pull tab keys a rack focus between two picked points, Refine Z to Plate snaps a low-res Z onto the
 picture's edges, and out-of-focus foreground edges stay soft over a sharp background.
 
+**0.9.16:** Mac (Flame 2027.2+): fixes striped / corrupted Back, Z Depth and Iris inputs and M3 Ultra UI freezes by bypassing Flame's OpenFX Metal RGB buffer handoff (full Metal / MPSGraph GPU bokeh stays on); fixes Metal host-queue ordering and `AIFX_LENSBLUR_CPU=1` early exit.
+
 **0.9.15:** Flame 2027.2+ OpenFX Metal render path (frames stay on the GPU).
 
 **0.9.14:** a full audit's fixes; the frames the render reads are declared to Flame (Lock Focus Depth, Focus Breathing).
@@ -646,8 +656,8 @@ picture's edges, and out-of-focus foreground edges stay soft over a sharp backgr
 
 | Build | File | Requirements |
 |---|---|---|
-| macOS | `LensBlurNative-Tester-0.9.15.zip` | Apple Silicon Mac, Flame 2026/2027 |
-| Linux | `LensBlurNative-Linux-0.9.15.zip` | Rocky Linux 8.10 / 9.x, Flame 2027 |
+| macOS | `LensBlurNative-Tester-0.9.16.zip` | Apple Silicon Mac, Flame 2026/2027 |
+| Linux | `LensBlurNative-Linux-0.9.16.zip` | Rocky Linux 8.10 / 9.x, Flame 2027 |
 
 ## Denoise Native
 
@@ -698,6 +708,8 @@ lens dirt. Front (+ matte) = the element, Back = the plate; **Apply To** Front /
 then click a light to set where the glow starts; Match Light / Match Position fit it to a reference. First tester build.
 
 
+**0.1.5:** Mac (Flame 2027.2+): fixes corrupted RGB-only inputs (Back, Z Depth, Dirt, HDR Gain) by bypassing Flame's OpenFX Metal RGB buffer handoff while keeping full Metal GPU rendering.
+
 **0.1.4:** Flame 2027.2+ OpenFX Metal render path (frames stay on the GPU).
 
 **0.1.3:** Pick / Match no longer make Flame quit; one over-range pixel on a log Working Space no longer gives a NaN frame.
@@ -708,8 +720,8 @@ then click a light to set where the glow starts; Match Light / Match Position fi
 
 | Build | File | Requirements |
 |---|---|---|
-| macOS | `OpticsNative-Tester-0.1.4.zip` | Apple Silicon Mac, Flame 2026/2027 (GPU: Metal) |
-| Linux | `OpticsNative-Linux-0.1.4.zip` | Rocky Linux 8.10 / 9.x, Flame 2027 (CPU) |
+| macOS | `OpticsNative-Tester-0.1.5.zip` | Apple Silicon Mac, Flame 2026/2027 (GPU: Metal) |
+| Linux | `OpticsNative-Linux-0.1.5.zip` | Rocky Linux 8.10 / 9.x, Flame 2027 (CPU) |
 
 ## Screen Comp Native
 
@@ -754,6 +766,8 @@ was removed shows through. Modes for plate grain only or new grain everywhere; g
 Previous / Next, delete with a week to undo), in a folder every machine can share (Python > Higgins Post > Setup... > Grain Profiles). QC views: the grain on grey, the changed-area key, and result vs original x10.
 Inputs: **Front** (comp), **Back** (Degrained), **Input3** Original, **Input4** Matte, **Input5** Grain from another Regrain.
 
+**0.4.5:** Mac (Flame 2027.2+): fixes corrupted RGB-only inputs (Degrained, Original, Matte, Grain) by bypassing Flame's OpenFX Metal RGB buffer handoff while keeping full Metal GPU rendering.
+
 **0.4.4:** **Spectral (Multi-Zone)** grain, Voronoi Sample Box, Changed Area Grain (DasGrain-style), curves from the Denoise pipe, a colour-shift warning; Metal render path.
 
 **0.4.3:** audit hardening; the colour log is off by default.
@@ -768,8 +782,8 @@ Inputs: **Front** (comp), **Back** (Degrained), **Input3** Original, **Input4** 
 
 | Build | File | Requirements |
 |---|---|---|
-| macOS | `RegrainNative-Tester-0.4.4.zip` | Apple Silicon Mac, Flame 2026/2027 |
-| Linux | `RegrainNative-Linux-0.4.4.zip` | Rocky Linux 8.10 / 9.x, Flame 2027 |
+| macOS | `RegrainNative-Tester-0.4.5.zip` | Apple Silicon Mac, Flame 2026/2027 |
+| Linux | `RegrainNative-Linux-0.4.5.zip` | Rocky Linux 8.10 / 9.x, Flame 2027 |
 
 ## Camera Track Native
 
